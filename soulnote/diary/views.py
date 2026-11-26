@@ -31,6 +31,8 @@ from django.db.models import Max
 
 from django.core.exceptions import ValidationError
 
+from django.urls import reverse
+
 logger = logging.getLogger(__name__)
 
 # Account Delete view
@@ -457,6 +459,10 @@ def landing_view(request):
 
 @login_required(login_url='landing')
 def home_view(request):
+	home_mode = request.session.get("home_mode", "simple")
+	
+	template = ("diary/colourful-home.html" if home_mode == "colourful" else "diary/home.html")
+	
 	entries = DiaryEntry.objects.filter(
 		user=request.user
 	).order_by('-created_at', '-id')
@@ -468,7 +474,15 @@ def home_view(request):
 		'entry_count': entries.count(),
 	}
 
-	return render(request, 'diary/home.html', context)
+	return render(request, template, context)
+	
+def set_home_mode(request, mode):
+	if mode in ["simple", "colourful"]:
+		request.session["home_mode"] = mode
+		
+		request.session.set_expiry(0)
+		
+	return redirect(reverse("home"))
 
 # ---- Diary space ----
 

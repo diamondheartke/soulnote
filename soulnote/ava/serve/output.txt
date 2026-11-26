@@ -1,0 +1,406 @@
+{
+  "id": "diamondheartke/my-gpu-notebook",
+  "title": "SoulNote - deploy",
+  "code_file": "SoulNote_deploy.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "gpuType": "T4"
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    },
+    "accelerator": "GPU"
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "source": [
+        "from google.colab import drive\n",
+        "drive.mount(\"/content/drive\")"
+      ],
+      "metadata": {
+        "id": "xCA2uVO74wtk",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "55648afd-5bea-477b-c59d-9f79720dd348"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount(\"/content/drive\", force_remount=True).\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Installing ngrok\n",
+        "!pip install -q ngrok\n",
+        "!pip install pyngrok"
+      ],
+      "metadata": {
+        "id": "pGUz3m5Tw4uI",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "10451a7d-a9f4-4500-f655-e07c02952f83"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Collecting pyngrok\n",
+            "  Downloading pyngrok-9.1.4-py3-none-any.whl.metadata (8.9 kB)\n",
+            "Requirement already satisfied: PyYAML>=6.0.3 in /usr/local/lib/python3.13/dist-packages (from pyngrok) (6.0.3)\n",
+            "Downloading pyngrok-9.1.4-py3-none-any.whl (27 kB)\n",
+            "Installing collected packages: pyngrok\n",
+            "Successfully installed pyngrok-9.1.4\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "Nec_V4RavbXE",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "7483d341-2a4b-46ea-fa05-3b457ca4e096"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "ngrok credentials loaded.\n"
+          ]
+        }
+      ],
+      "source": [
+        "# loading the ngrok tunnel credentials\n",
+        "import json\n",
+        "import os\n",
+        "\n",
+        "auth_file = \"/content/drive/MyDrive/SoulNote/api/ngrok_authtoken.json\"\n",
+        "with open(auth_file, 'r', encoding='utf-8') as f:\n",
+        "  credentials = json.load(f)\n",
+        "\n",
+        "NGROK_AUTHTOKEN = credentials['NGROK_AUTHTOKEN']\n",
+        "API_TOKEN = credentials['API_TOKEN']\n",
+        "\n",
+        "os.environ[\"NGROK_AUTHTOKEN\"] = NGROK_AUTHTOKEN\n",
+        "os.environ[\"API_TOKEN\"] = API_TOKEN\n",
+        "\n",
+        "print(\"ngrok credentials loaded.\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Load the saved llama.cpp executible\n",
+        "import os\n",
+        "import tarfile\n",
+        "\n",
+        "ARCHIVE = (\n",
+        "    \"/content/drive/MyDrive/SoulNote/\"\n",
+        "    \"ai-model/engine/llama.cpp/llama-cuda-t4.tar.gz\"\n",
+        ")\n",
+        "\n",
+        "os.makedirs(\"/content/llama.cpp/build\", exist_ok=True)\n",
+        "\n",
+        "with tarfile.open(ARCHIVE, \"r:gz\") as tar:\n",
+        "    tar.extractall(\"/content/llama.cpp/build\")\n",
+        "\n",
+        "LLAMA_SERVER = \"/content/llama.cpp/build/bin/llama-server\"\n",
+        "\n",
+        "print(\"Server exists:\", os.path.isfile(LLAMA_SERVER))"
+      ],
+      "metadata": {
+        "id": "hJO74Zj55CDi",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "99055323-13d8-4bd3-883a-6be3a98a3021"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stderr",
+          "text": [
+            "/tmp/ipykernel_2376/2197531085.py:13: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n",
+            "  tar.extractall(\"/content/llama.cpp/build\")\n"
+          ]
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Server exists: True\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Verify the restored engine and environment\n",
+        "\n",
+        "import os\n",
+        "import subprocess\n",
+        "import torch\n",
+        "import shutil\n",
+        "import socket\n",
+        "\n",
+        "LLAMA_SERVER = \"/content/llama.cpp/build/bin/llama-server\"\n",
+        "\n",
+        "MODEL_PATH = (\n",
+        "    \"/content/drive/MyDrive/SoulNote/ai-model/ava/\"\n",
+        "    \"base_model/google_gemma-4-E2B-it-Q4_K_M.gguf\"\n",
+        ")\n",
+        "\n",
+        "SYSTEM_PROMPT_PATH = (\n",
+        "    \"/content/drive/MyDrive/SoulNote/ai-model/ava/\"\n",
+        "    \"config/ava_system_prompt.txt\"\n",
+        ")\n",
+        "\n",
+        "print(\"=== FILES ===\")\n",
+        "print(\"llama-server:\", os.path.isfile(LLAMA_SERVER))\n",
+        "print(\"Model:\", os.path.isfile(MODEL_PATH))\n",
+        "print(\"System prompt:\", os.path.isfile(SYSTEM_PROMPT_PATH))\n",
+        "\n",
+        "print(\"\\n=== CREDENTIALS ===\")\n",
+        "print(\"NGROK_AUTHTOKEN loaded:\", bool(os.environ.get(\"NGROK_AUTHTOKEN\")))\n",
+        "print(\"API_TOKEN loaded:\", bool(os.environ.get(\"API_TOKEN\")))\n",
+        "\n",
+        "print(\"\\n=== GPU ===\")\n",
+        "print(\"GPU:\", torch.cuda.get_device_name(0))\n",
+        "print(\"CUDA available:\", torch.cuda.is_available())\n",
+        "\n",
+        "print(\"\\n=== PORT 8000 ===\")\n",
+        "sock = socket.socket()\n",
+        "port_available = sock.connect_ex((\"127.0.0.1\", 8000)) != 0\n",
+        "sock.close()\n",
+        "print(\"Port available:\", port_available)\n",
+        "\n",
+        "print(\"\\n=== SERVER OPTIONS ===\")\n",
+        "result = subprocess.run(\n",
+        "    [LLAMA_SERVER, \"--help\"],\n",
+        "    capture_output=True,\n",
+        "    text=True\n",
+        ")\n",
+        "\n",
+        "for line in (result.stdout + result.stderr).splitlines():\n",
+        "    if any(flag in line for flag in [\n",
+        "        \"--api-key\", \"--host\", \"--port\",\n",
+        "        \"--n-gpu-layers\", \"--ctx-size\",\n",
+        "        \"--parallel\", \"--chat-template\"\n",
+        "    ]):\n",
+        "        print(line)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 530
+        },
+        "id": "tbSfosQfNDK_",
+        "outputId": "9b532dc4-cbab-419a-fdcf-6f8dc5758747"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "=== FILES ===\n",
+            "llama-server: True\n",
+            "Model: True\n",
+            "System prompt: True\n",
+            "\n",
+            "=== CREDENTIALS ===\n",
+            "NGROK_AUTHTOKEN loaded: True\n",
+            "API_TOKEN loaded: True\n",
+            "\n",
+            "=== GPU ===\n"
+          ]
+        },
+        {
+          "output_type": "error",
+          "ename": "AssertionError",
+          "evalue": "Torch not compiled with CUDA enabled",
+          "traceback": [
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+            "\u001b[0;31mAssertionError\u001b[0m                            Traceback (most recent call last)",
+            "\u001b[0;32m/tmp/ipykernel_2376/2709323700.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[1;32m     29\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m     30\u001b[0m \u001b[0mprint\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"\\n=== GPU ===\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m---> 31\u001b[0;31m \u001b[0mprint\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"GPU:\"\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mtorch\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mcuda\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mget_device_name\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;36m0\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m     32\u001b[0m \u001b[0mprint\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"CUDA available:\"\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mtorch\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mcuda\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mis_available\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m     33\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\u001b[0m in \u001b[0;36mget_device_name\u001b[0;34m(device)\u001b[0m\n\u001b[1;32m    764\u001b[0m         \u001b[0mstr\u001b[0m\u001b[0;34m:\u001b[0m \u001b[0mthe\u001b[0m \u001b[0mname\u001b[0m \u001b[0mof\u001b[0m \u001b[0mthe\u001b[0m \u001b[0mdevice\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    765\u001b[0m     \"\"\"\n\u001b[0;32m--> 766\u001b[0;31m     \u001b[0;32mreturn\u001b[0m \u001b[0mget_device_properties\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mdevice\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mname\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    767\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    768\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\u001b[0m in \u001b[0;36mget_device_properties\u001b[0;34m(device)\u001b[0m\n\u001b[1;32m    797\u001b[0m         \u001b[0m_CudaDeviceProperties\u001b[0m\u001b[0;34m:\u001b[0m \u001b[0mthe\u001b[0m \u001b[0mproperties\u001b[0m \u001b[0mof\u001b[0m \u001b[0mthe\u001b[0m \u001b[0mdevice\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    798\u001b[0m     \"\"\"\n\u001b[0;32m--> 799\u001b[0;31m     \u001b[0m_lazy_init\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m  \u001b[0;31m# will define _get_device_properties\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    800\u001b[0m     \u001b[0mdevice\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0m_get_device_index\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mdevice\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0moptional\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0;32mTrue\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    801\u001b[0m     \u001b[0;32mif\u001b[0m \u001b[0mdevice\u001b[0m \u001b[0;34m<\u001b[0m \u001b[0;36m0\u001b[0m \u001b[0;32mor\u001b[0m \u001b[0mdevice\u001b[0m \u001b[0;34m>=\u001b[0m \u001b[0mdevice_count\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\u001b[0m in \u001b[0;36m_lazy_init\u001b[0;34m()\u001b[0m\n\u001b[1;32m    582\u001b[0m             )\n\u001b[1;32m    583\u001b[0m         \u001b[0;32mif\u001b[0m \u001b[0;32mnot\u001b[0m \u001b[0mhasattr\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mtorch\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_C\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0;34m\"_cuda_getDeviceCount\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 584\u001b[0;31m             \u001b[0;32mraise\u001b[0m \u001b[0mAssertionError\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m\"Torch not compiled with CUDA enabled\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    585\u001b[0m         \u001b[0;32mif\u001b[0m \u001b[0m_cudart\u001b[0m \u001b[0;32mis\u001b[0m \u001b[0;32mNone\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    586\u001b[0m             raise AssertionError(\n",
+            "\u001b[0;31mAssertionError\u001b[0m: Torch not compiled with CUDA enabled"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Start Ava's Inference server\n",
+        "\n",
+        "import os\n",
+        "import time\n",
+        "import subprocess\n",
+        "import requests\n",
+        "\n",
+        "LLAMA_SERVER = \"/content/llama.cpp/build/bin/llama-server\"\n",
+        "\n",
+        "MODEL_PATH = (\n",
+        "    \"/content/drive/MyDrive/SoulNote/ai-model/ava/\"\n",
+        "    \"base_model/google_gemma-4-E2B-it-Q4_K_M.gguf\"\n",
+        ")\n",
+        "\n",
+        "# Keep the API key out of the process command arguments.\n",
+        "API_KEY_FILE = \"/content/ava_api_keys.txt\"\n",
+        "\n",
+        "with open(API_KEY_FILE, \"w\") as f:\n",
+        "    f.write(os.environ[\"API_TOKEN\"] + \"\\n\")\n",
+        "\n",
+        "os.chmod(API_KEY_FILE, 0o600)\n",
+        "\n",
+        "SERVER_LOG_PATH = \"/content/ava_server.log\"\n",
+        "server_log = open(SERVER_LOG_PATH, \"w\")\n",
+        "\n",
+        "command = [\n",
+        "    LLAMA_SERVER,\n",
+        "    \"--model\", MODEL_PATH,\n",
+        "    \"--host\", \"127.0.0.1\",\n",
+        "    \"--port\", \"8000\",\n",
+        "    \"--ctx-size\", \"4096\",\n",
+        "    \"--n-gpu-layers\", \"99\",\n",
+        "    \"--parallel\", \"1\",\n",
+        "    \"--api-key-file\", API_KEY_FILE,\n",
+        "]\n",
+        "\n",
+        "llama_process = subprocess.Popen(\n",
+        "    command,\n",
+        "    stdout=server_log,\n",
+        "    stderr=subprocess.STDOUT\n",
+        ")\n",
+        "\n",
+        "print(\"Ava inference server starting...\")\n",
+        "print(\"Process ID:\", llama_process.pid)"
+      ],
+      "metadata": {
+        "id": "n2oB0B1GyB0o"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import time\n",
+        "import requests\n",
+        "\n",
+        "LOCAL_API = \"http://127.0.0.1:8000\"\n",
+        "\n",
+        "for attempt in range(90):\n",
+        "    if llama_process.poll() is not None:\n",
+        "        print(\"Server stopped unexpectedly.\")\n",
+        "        break\n",
+        "\n",
+        "    try:\n",
+        "        response = requests.get(\n",
+        "            f\"{LOCAL_API}/health\",\n",
+        "            timeout=3\n",
+        "        )\n",
+        "\n",
+        "        if response.status_code == 200:\n",
+        "            print(\"Ava is ready for inference.\")\n",
+        "            print(\"Health status:\", response.status_code)\n",
+        "            break\n",
+        "\n",
+        "    except requests.RequestException:\n",
+        "        pass\n",
+        "\n",
+        "    time.sleep(2)\n",
+        "\n",
+        "else:\n",
+        "    print(\"Server has not become ready within 180 seconds.\")\n",
+        "\n",
+        "if llama_process.poll() is not None:\n",
+        "    with open(SERVER_LOG_PATH) as f:\n",
+        "        print(f.read()[-6000:])"
+      ],
+      "metadata": {
+        "id": "E6XGjtLXNw21"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import os\n",
+        "from pyngrok import ngrok\n",
+        "\n",
+        "# Authenticate ngrok\n",
+        "ngrok.set_auth_token(os.environ[\"NGROK_AUTHTOKEN\"])\n",
+        "\n",
+        "# Check for an existing tunnel to port 8000\n",
+        "try:\n",
+        "    tunnels = ngrok.get_tunnels()\n",
+        "except Exception:\n",
+        "    tunnels = []\n",
+        "\n",
+        "existing = next(\n",
+        "    (\n",
+        "        t for t in tunnels\n",
+        "        if \"8000\" in str(t.config.get(\"addr\", \"\"))\n",
+        "    ),\n",
+        "    None\n",
+        ")\n",
+        "\n",
+        "if existing:\n",
+        "    tunnel = existing\n",
+        "    print(\"Reusing existing tunnel.\")\n",
+        "else:\n",
+        "    tunnel = ngrok.connect(addr=8000, proto=\"http\")\n",
+        "    print(\"New tunnel created.\")\n",
+        "\n",
+        "PUBLIC_URL = tunnel.public_url\n",
+        "\n",
+        "print(\"Ava public URL:\", PUBLIC_URL)"
+      ],
+      "metadata": {
+        "id": "Koq-HgOtS-DP"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}

@@ -1,77 +1,118 @@
-Folder PATH listing
-Volume serial number is 52BE-4F67
-C:.
-|   .gitignore
-|   README.md
-|   soulnote.geany
-|   tree.txt
-|   
-\---soulnote
-    |   db.sqlite3
-    |   manage.py
-    |   pyvenv.cfg
-    |   
-    +---diary
-    |   |   admin.py
-    |   |   apps.py
-    |   |   forms.py
-    |   |   models.py
-    |   |   tests.py
-    |   |   urls.py
-    |   |   views.py
-    |   |   __init__.py
-    |   |   
-    |   +---migrations
-    |   |   |   0001_initial.py
-    |   |   |   0002_diaryentry_ip_address_diaryentry_user.py
-    |   |   |   __init__.py
-    |   |   |   
-    |   |   \---__pycache__
-    |   |           0001_initial.cpython-38.pyc
-    |   |           0002_diaryentry_ip_address_diaryentry_user.cpython-38.pyc
-    |   |           __init__.cpython-38.pyc
-    |   |           
-    |   \---__pycache__
-    |           admin.cpython-38.pyc
-    |           apps.cpython-38.pyc
-    |           forms.cpython-38.pyc
-    |           models.cpython-38.pyc
-    |           urls.cpython-38.pyc
-    |           views.cpython-38.pyc
-    |           __init__.cpython-38.pyc
-+---Scripts
-    |       activate
-    |       activate.bat
-    |       Activate.ps1
-    |       deactivate.bat
-    |       django-admin.exe
-    |       easy_install-3.8.exe
-    |       easy_install.exe
-    |       pip.exe
-    |       pip3.8.exe
-    |       pip3.exe
-    |       python.exe
-    |       pythonw.exe
-    |       sqlformat.exe
-    |       
-    +---soulnote
-    |   |   asgi.py
-    |   |   settings.py
-    |   |   urls.py
-    |   |   wsgi.py
-    |   |   __init__.py
-    |   |   
-    |   \---__pycache__
-    |           settings.cpython-38.pyc
-    |           urls.cpython-38.pyc
-    |           wsgi.cpython-38.pyc
-    |           __init__.cpython-38.pyc
-    |           
-    \---templates
-        |   base.html
-        |   
-        \---diary
-                home.html
-                login.html
-                register.html
-                
+    .gitignore
+    README.md
+    requirements.txt
+    soulnote.geany
+    tree.txt
+    tree_gen.py
+soulnote/
+    soulnote\db.sqlite3
+    soulnote\manage.py
+    soulnote\pyvenv.cfg
+    soulnote\requiremnets.txt
+soulnote\ava/
+    soulnote\ava\__init__.py
+    soulnote\ava\admin.py
+    soulnote\ava\apps.py
+    soulnote\ava\forms.py
+    soulnote\ava\models.py
+    soulnote\ava\repositories.py
+    soulnote\ava\tests.py
+    soulnote\ava\tree.txt
+    soulnote\ava\urls.py
+    soulnote\ava\views.py
+soulnote\ava\api/
+    soulnote\ava\api\__init__.py
+    soulnote\ava\api\urls.py
+soulnote\ava\experiments/
+    soulnote\ava\experiments\001.txt
+soulnote\ava\migrations/
+    soulnote\ava\migrations\0001_initial.py
+    soulnote\ava\migrations\__init__.py
+soulnote\ava\serve/
+    soulnote\ava\serve\SoulNote_deploy.ipynb
+soulnote\ava\services/
+    soulnote\ava\services\ai_service.py
+    soulnote\ava\services\conversation_service.py
+soulnote\ava\tests/
+    soulnote\ava\tests\__init__.py
+    soulnote\ava\tests\ava_conversation_test.py
+    soulnote\ava\tests\ngrok_test.py
+    soulnote\ava\tests\tunnel_test.py
+    soulnote\ava\tests\variables_test.py
+soulnote\diary/
+    soulnote\diary\__init__.py
+    soulnote\diary\admin.py
+    soulnote\diary\apps.py
+    soulnote\diary\forms.py
+    soulnote\diary\models.py
+    soulnote\diary\tests.py
+    soulnote\diary\urls.py
+    soulnote\diary\views.py
+soulnote\diary\migrations/
+    soulnote\diary\migrations\0001_initial.py
+    soulnote\diary\migrations\0002_diaryentry_ip_address_diaryentry_user.py
+    soulnote\diary\migrations\0003_diaryentry_updated_at_alter_diaryentry_user.py
+    soulnote\diary\migrations\0004_diaryentry_entry_uuid.py
+    soulnote\diary\migrations\0005_alter_diaryentry_entry_uuid_and_more.py
+    soulnote\diary\migrations\0006_diaryentryrevision_and_more.py
+    soulnote\diary\migrations\__init__.py
+soulnote\Include/
+soulnote\soulnote/
+    soulnote\soulnote\__init__.py
+    soulnote\soulnote\asgi.py
+    soulnote\soulnote\settings.py
+    soulnote\soulnote\urls.py
+    soulnote\soulnote\wsgi.py
+soulnote\static/
+    soulnote\static\README.txt
+soulnote\static\images/
+    soulnote\static\images\Thumbs.db
+    soulnote\static\images\auth-reflection.jpg
+soulnote\static\images\home/
+soulnote\static\images\home\moments/
+    soulnote\static\images\home\moments\Thumbs.db
+    soulnote\static\images\home\moments\begin-again.jpg
+    soulnote\static\images\home\moments\letters-to-tomorrow.jpg
+    soulnote\static\images\home\moments\quiet-within.jpg
+soulnote\static\images\home\posters/
+    soulnote\static\images\home\posters\sanctuary-poster.jpg
+soulnote\static\images\home\sanctuary/
+    soulnote\static\images\home\sanctuary\new-beginnings.jpg
+    soulnote\static\images\home\sanctuary\ordinary-beauty.jpg
+    soulnote\static\images\home\sanctuary\quiet-mornings.jpg
+soulnote\static\images\icons/
+    soulnote\static\images\icons\soulnote-icon.svg
+soulnote\static\scripts/
+soulnote\static\scripts\ava/
+    soulnote\static\scripts\ava\app.js
+soulnote\static\styles/
+    soulnote\static\styles\archive.css
+    soulnote\static\styles\auth.css
+    soulnote\static\styles\base.css
+    soulnote\static\styles\diary-space.css
+    soulnote\static\styles\home.css
+    soulnote\static\styles\landing.css
+    soulnote\static\styles\settings.css
+soulnote\static\styles\ava/
+    soulnote\static\styles\ava\ava.css
+soulnote\static\videos/
+soulnote\static\videos\home/
+    soulnote\static\videos\home\Thumbs.db
+    soulnote\static\videos\home\sanctuary-loop.mp4
+soulnote\templates/
+    soulnote\templates\base.html
+soulnote\templates\ava/
+    soulnote\templates\ava\index.html
+soulnote\templates\diary/
+    soulnote\templates\diary\archive.html
+    soulnote\templates\diary\colourful-home.html
+    soulnote\templates\diary\delete-account.html
+    soulnote\templates\diary\diary-space.html
+    soulnote\templates\diary\edit-entry.html
+    soulnote\templates\diary\entry-history.html
+    soulnote\templates\diary\home.html
+    soulnote\templates\diary\import-data.html
+    soulnote\templates\diary\landing.html
+    soulnote\templates\diary\login.html
+    soulnote\templates\diary\register.html
+    soulnote\templates\diary\settings.html

@@ -1,0 +1,728 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SoulNote | Your Inner Space</title>
+
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="{% static 'images/icons/soulnote-icon.svg' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'styles/home.css' %}"
+    >
+</head>
+
+<body class="colourful-home">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="brand">
+            <span class="brand-icon">✦</span>
+            SoulNote
+        </a>
+
+        <div class="nav-links">
+            <a href="#journal">My Journal</a>
+            <a href="#companion">AI Companion</a>
+            <a href="#recent">Recent Entries</a>
+        </div>
+
+        <div class="profile">
+
+            <div class="avatar">
+                {{ request.user.first_name|default:request.user.username|first|upper }}
+            </div>
+
+            <span>
+                {{ request.user.first_name|default:request.user.username }}
+            </span>
+
+            <a href="{% url 'settings' %}" class="settings-link">
+                ⚙ Settings
+            </a>
+
+            <a href="{% url 'archive' %}">
+                My Archive
+            </a>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="logout">
+                    Sign out
+                </button>
+            </form>
+
+        </div>
+
+        <!-- Homepage appearance switch -->
+        <div class="home-mode-switch">
+
+            <a
+                href="{% url 'set-home-mode' 'simple' %}"
+                class="{% if request.session.home_mode != 'colourful' %}active{% endif %}"
+            >
+                Simple
+            </a>
+
+            <a
+                href="{% url 'set-home-mode' 'colourful' %}"
+                class="{% if request.session.home_mode == 'colourful' %}active{% endif %}"
+            >
+                Colourful
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="dashboard colourful-dashboard">
+
+        <!-- Welcome -->
+        <section class="welcome colourful-welcome">
+
+            <div class="welcome-copy">
+
+                <p class="eyebrow">
+                    YOUR PERSONAL SPACE
+                </p>
+
+                <h1>
+                    Welcome back,
+                    <span>
+                        {{ request.user.first_name|default:request.user.username }}
+                    </span>.
+                </h1>
+
+                <p class="welcome-text">
+                    Every thought has a place here.
+                    Take a moment, breathe and let your mind speak.
+                </p>
+
+                <a
+                    href="{% url 'diary-space' %}"
+                    class="primary-btn"
+                >
+                    Write something <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="welcome-art">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="sun"></div>
+                <div class="floating-note">✦</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SoulNote Moments -->
+        <section class="moments-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        A MOMENT TO YOURSELF
+                    </p>
+
+                    <h2>
+                        SoulNote Moments
+                    </h2>
+
+                    <p class="section-description">
+                        Little reminders that life is still unfolding.
+                    </p>
+                </div>
+
+                <span class="section-symbol">✧</span>
+
+            </div>
+
+
+            <div class="moments-carousel">
+
+                <!-- Slide 1 -->
+                <article class="moment-slide moment-one">
+
+                    <img
+                        src="{% static 'images/home/moments/quiet-within.jpg' %}"
+                        alt="Golden sunlight falling over a peaceful landscape"
+                    >
+
+                    <div class="moment-overlay"></div>
+
+                    <div class="moment-content">
+
+                        <span class="moment-label">
+                            FEATURED REFLECTION
+                        </span>
+
+                        <h3>
+                            The Quiet Within
+                        </h3>
+
+                        <p>
+                            Not every day needs to be extraordinary
+                            to be worth remembering.
+                        </p>
+
+                        <a href="#sanctuary" class="moment-link">
+                            Take a moment <span>→</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Slide 2 -->
+                <article class="moment-slide moment-two">
+
+                    <img
+                        src="{% static 'images/home/moments/letters-to-tomorrow.jpg' %}"
+                        alt="An open journal beside a sunlit window"
+                    >
+
+                    <div class="moment-overlay"></div>
+
+                    <div class="moment-content">
+
+                        <span class="moment-label">
+                            A JOURNALING PROMPT
+                        </span>
+
+                        <h3>
+                            Letters to Tomorrow
+                        </h3>
+
+                        <p>
+                            What would you tell the person
+                            you hope to become?
+                        </p>
+
+                        <a
+                            href="{% url 'diary-space' %}"
+                            class="moment-link"
+                        >
+                            Write your thoughts <span>→</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Slide 3 -->
+                <article class="moment-slide moment-three">
+
+                    <img
+                        src="{% static 'images/home/moments/begin-again.jpg' %}"
+                        alt="A quiet path leading toward the morning light"
+                    >
+
+                    <div class="moment-overlay"></div>
+
+                    <div class="moment-content">
+
+                        <span class="moment-label">
+                            A GENTLE REMINDER
+                        </span>
+
+                        <h3>
+                            You Can Begin Again
+                        </h3>
+
+                        <p>
+                            Yesterday does not have to define
+                            the shape of tomorrow.
+                        </p>
+
+                        <a
+                            href="{% url 'diary-space' %}"
+                            class="moment-link"
+                        >
+                            Reflect on today <span>→</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Carousel indicators -->
+                <div class="moments-indicators" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+            <p class="moments-caption">
+                Featured reflections and activities · More moments to come
+            </p>
+
+        </section>
+
+
+        <!-- Overview -->
+        <section class="overview colourful-overview">
+
+            <div class="overview-card">
+
+                <span class="card-icon orange">✎</span>
+
+                <div>
+                    <p>Total journal entries</p>
+                    <h2>{{ entries|length }}</h2>
+                </div>
+
+            </div>
+
+
+            <div class="overview-card">
+
+                <span class="card-icon blue">♡</span>
+
+                <div>
+                    <p>Your personal space</p>
+                    <h2>Just yours</h2>
+                </div>
+
+            </div>
+
+
+            <div class="overview-card">
+
+                <span class="card-icon red">✧</span>
+
+                <div>
+                    <p>Your next step</p>
+                    <h2>Keep exploring</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Journal and Ava -->
+        <section class="content-grid colourful-content-grid">
+
+            <!-- Journal -->
+            <div class="panel journal-panel" id="journal">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            YOUR JOURNAL
+                        </p>
+
+                        <h2>
+                            What's on your mind?
+                        </h2>
+
+                        <p>
+                            A thought, a feeling or a moment worth
+                            remembering. Give your thoughts a place
+                            to unfold.
+                        </p>
+                    </div>
+
+                    <span class="heading-symbol">✎</span>
+
+                </div>
+
+
+                <div class="journal-preview">
+
+                    <span class="preview-icon">✦</span>
+
+                    <p class="preview-title">
+                        Your private space awaits.
+                    </p>
+
+                    <p class="preview-text">
+                        Take a moment to reflect, express yourself
+                        freely and keep track of your personal journey.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="{% url 'diary-space' %}"
+                    class="primary-btn"
+                >
+                    Open My Journal <span>→</span>
+                </a>
+
+            </div>
+
+
+            <!-- Ava -->
+            <div class="panel companion-panel" id="companion">
+
+                <div class="companion-decoration">✦</div>
+
+                <p class="eyebrow">
+                    YOUR AI COMPANION
+                </p>
+
+                <div class="companion-avatar">
+                    ✧
+                </div>
+
+                <h2>
+                    A space to be heard.
+                </h2>
+
+                <p>
+                    Sometimes writing isn't enough.
+                    Talk through your thoughts, explore your feelings
+                    and gain another perspective.
+                </p>
+
+                <a
+                    href="{% url 'ava:chat' %}"
+                    class="primary-btn"
+                >
+                    Talk with Ava <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Visual Sanctuary -->
+        <section class="sanctuary-section" id="sanctuary">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        A LITTLE SPACE TO FEEL
+                    </p>
+
+                    <h2>
+                        Visual Sanctuary
+                    </h2>
+
+                    <p class="section-description">
+                        Some moments remind us that the world
+                        is still beautiful.
+                    </p>
+                </div>
+
+                <span class="section-symbol">♡</span>
+
+            </div>
+
+
+            <!-- Image gallery -->
+            <div class="sanctuary-gallery">
+
+                <article class="sanctuary-card sanctuary-card-large">
+
+                    <img
+                        src="{% static 'images/home/sanctuary/ordinary-beauty.jpg' %}"
+                        alt="Sunlight illuminating a quiet green field"
+                        loading="lazy"
+                    >
+
+                    <div class="sanctuary-card-overlay"></div>
+
+                    <div class="sanctuary-card-content">
+
+                        <span>
+                            THE BEAUTY OF ORDINARY THINGS
+                        </span>
+
+                        <h3>
+                            There is beauty in simply being.
+                        </h3>
+
+                    </div>
+
+                </article>
+
+
+                <article class="sanctuary-card">
+
+                    <img
+                        src="{% static 'images/home/sanctuary/quiet-mornings.jpg' %}"
+                        alt="A peaceful morning with soft sunlight"
+                        loading="lazy"
+                    >
+
+                    <div class="sanctuary-card-overlay"></div>
+
+                    <div class="sanctuary-card-content">
+
+                        <span>
+                            QUIET MORNINGS
+                        </span>
+
+                        <h3>
+                            Begin gently.
+                        </h3>
+
+                    </div>
+
+                </article>
+
+
+                <article class="sanctuary-card">
+
+                    <img
+                        src="{% static 'images/home/sanctuary/new-beginnings.jpg' %}"
+                        alt="A path through a peaceful landscape"
+                        loading="lazy"
+                    >
+
+                    <div class="sanctuary-card-overlay"></div>
+
+                    <div class="sanctuary-card-content">
+
+                        <span>
+                            NEW BEGINNINGS
+                        </span>
+
+                        <h3>
+                            There is still time.
+                        </h3>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- Featured video -->
+            <div class="sanctuary-video">
+
+                <video
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="{% static 'images/home/posters/sanctuary-poster.jpg' %}"
+                >
+                    <source
+                        src="{% static 'videos/home/sanctuary-loop.mp4' %}"
+                        type="video/mp4"
+                    >
+
+                    Your browser does not support HTML video.
+                </video>
+
+                <div class="sanctuary-video-overlay"></div>
+
+                <div class="sanctuary-video-content">
+
+                    <span class="moment-label">
+                        A MOMENT OF STILLNESS
+                    </span>
+
+                    <h3>
+                        Let the world slow down.
+                    </h3>
+
+                    <p>
+                        You do not have to carry everything
+                        at once.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent entries -->
+        <section class="recent-section" id="recent">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        YOUR JOURNEY
+                    </p>
+
+                    <h2>
+                        Recent thoughts
+                    </h2>
+                </div>
+
+                <span class="entry-count">
+                    {{ entry_count }} entries
+                </span>
+
+            </div>
+
+
+            {% if recent_entries %}
+
+                <div class="entries-list">
+
+                    {% for entry in recent_entries %}
+
+                        <article class="entry-card">
+
+                            <div class="entry-marker">✦</div>
+
+                            <div class="entry-content">
+
+                                <div class="entry-card-top">
+
+                                    <span class="entry-date">
+                                        {{ entry.created_at|date:"F j, Y · g:i A" }}
+                                    </span>
+
+                                    <div class="entry-actions">
+
+                                        <a href="{% url 'entry-history' entry.entry_uuid %}">
+                                            View history →
+                                        </a>
+
+                                        <a
+                                            href="{% url 'edit-entry' entry.entry_uuid %}"
+                                            class="entry-action edit-action"
+                                            title="Edit entry"
+                                            aria-label="Edit entry"
+                                        >
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M12 20h9"/>
+                                                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+                                            </svg>
+                                        </a>
+
+                                        <form
+                                            method="POST"
+                                            action="{% url 'delete-entry' entry.entry_uuid %}"
+                                            onsubmit="return confirm('Permanently delete this diary entry?');"
+                                        >
+                                            {% csrf_token %}
+
+                                            <button
+                                                type="submit"
+                                                class="entry-action delete-action"
+                                                title="Delete entry"
+                                                aria-label="Delete entry"
+                                            >
+                                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M3 6h18"/>
+                                                    <path d="M8 6V4h8v2"/>
+                                                    <path d="m19 6-1 14H6L5 6"/>
+                                                    <path d="M10 11v5M14 11v5"/>
+                                                </svg>
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+
+                                {% if entry.detected_emotions %}
+
+                                    <span class="emotion-tag">
+                                        {{ entry.detected_emotions }}
+                                    </span>
+
+                                {% endif %}
+
+
+                                <p class="entry-preview">
+                                    {{ entry.content|truncatewords:25 }}
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+
+                {% if entry_count > 4 %}
+
+                    <a
+                        href="{% url 'diary-space' %}"
+                        class="view-all-entries"
+                    >
+                        View all entries →
+                    </a>
+
+                {% endif %}
+
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <span>✧</span>
+
+                    <h3>
+                        Your story starts here.
+                    </h3>
+
+                    <p>
+                        Your journal is waiting.
+                        Write your first entry whenever you're ready.
+                    </p>
+
+                    <a href="{% url 'diary-space' %}">
+                        Create your first entry →
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="colourful-footer">
+
+            <div class="footer-symbol">
+                ✦
+            </div>
+
+            <p>
+                SoulNote — Your thoughts, your story, still unfolding.
+            </p>
+
+            <span>
+                Made for the moments that matter.
+            </span>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

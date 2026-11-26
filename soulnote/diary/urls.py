@@ -18,11 +18,13 @@ from .views import (
 					archive_view,
 					entry_history_view,
 					restore_entry_revision_view,
+					set_home_mode,
 				)
 
 urlpatterns = [
     path('home/', home_view, name='home'),
     path('', RedirectView.as_view(pattern_name='home', permanent=False), name='root'),
+    path('home/<str:mode>/', set_home_mode, name='set-home-mode'),
     path('landing-page/', landing_view, name='landing'),
     path('register/', register_view, name='register'),
     path('login/', LoginView.as_view(template_name='diary/login.html'), name='login'),

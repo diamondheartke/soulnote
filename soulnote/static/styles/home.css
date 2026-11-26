@@ -714,6 +714,1037 @@ footer {
     font-size: 11px;
 }
 
+
+/* =========================================
+   SOULNOTE COLOURFUL HOME
+========================================= */
+
+.colourful-home {
+    --colourful-purple: #8b72c7;
+    --colourful-rose: #d98ca8;
+    --colourful-gold: #e8b96f;
+    --colourful-ink: #342b45;
+    --colourful-muted: #81758f;
+}
+
+
+/* =========================================
+   HOMEPAGE MODE SWITCH
+========================================= */
+
+.home-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    padding: 5px;
+
+    border: 1px solid rgba(139, 114, 199, 0.18);
+    border-radius: 999px;
+
+    background: rgba(139, 114, 199, 0.08);
+}
+
+.home-mode-switch a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    color: #81758f;
+    text-decoration: none;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.home-mode-switch a:hover {
+    color: #8b72c7;
+}
+
+.home-mode-switch a.active {
+    color: white;
+
+    background: #8b72c7;
+
+    box-shadow:
+        0 4px 12px rgba(139, 114, 199, 0.25);
+}
+
+/* =========================================
+   COLOURFUL WELCOME
+========================================= */
+
+.colourful-home .colourful-welcome {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(217, 140, 168, 0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 15% 90%,
+            rgba(139, 114, 199, 0.15),
+            transparent 40%
+        );
+}
+
+.colourful-home .welcome-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.colourful-home .welcome h1 span {
+    color: var(--colourful-purple);
+}
+
+.colourful-home .welcome-art {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.colourful-home .moments-section,
+.colourful-home .sanctuary-section {
+    margin-top: 48px;
+}
+
+.colourful-home .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    margin-bottom: 22px;
+}
+
+.colourful-home .section-heading h2 {
+    margin: 0;
+
+    color: var(--colourful-ink);
+
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: -0.04em;
+}
+
+.colourful-home .section-description {
+    margin: 8px 0 0;
+
+    color: var(--colourful-muted);
+
+    line-height: 1.7;
+}
+
+.colourful-home .section-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    color: var(--colourful-purple);
+    background: rgba(139, 114, 199, 0.10);
+
+    font-size: 1.5rem;
+}
+
+
+/* =========================================
+   SOULNOTE MOMENTS CAROUSEL
+========================================= */
+
+.colourful-home .moments-carousel {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 2.25 / 1;
+
+    min-height: 300px;
+    max-height: 540px;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    background: #352b46;
+
+    box-shadow:
+        0 20px 55px rgba(55, 38, 76, 0.14);
+}
+
+
+/* Individual slides */
+
+.colourful-home .moment-slide {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    opacity: 0;
+
+    animation: soulNoteMomentFade 12s infinite;
+}
+
+
+/* Each slide begins 4 seconds apart */
+
+.colourful-home .moment-one {
+    animation-delay: 0s;
+}
+
+.colourful-home .moment-two {
+    animation-delay: -4s;
+}
+
+.colourful-home .moment-three {
+    animation-delay: -8s;
+}
+
+
+/* Background images */
+
+.colourful-home .moment-slide img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transform: scale(1.04);
+
+    animation: soulNoteMomentZoom 12s infinite;
+}
+
+.colourful-home .moment-two img {
+    animation-delay: -4s;
+}
+
+.colourful-home .moment-three img {
+    animation-delay: -8s;
+}
+
+
+/* Image overlays */
+
+.colourful-home .moment-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(28, 22, 42, 0.82) 0%,
+            rgba(28, 22, 42, 0.52) 45%,
+            rgba(28, 22, 42, 0.08) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(28, 22, 42, 0.30),
+            transparent 60%
+        );
+}
+
+
+/* Slide content */
+
+.colourful-home .moment-content {
+    position: absolute;
+
+    left: clamp(24px, 6%, 72px);
+    bottom: clamp(42px, 10%, 78px);
+
+    z-index: 2;
+
+    width: min(560px, 75%);
+
+    color: white;
+}
+
+.colourful-home .moment-label {
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    color: #f0c8dc;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.colourful-home .moment-content h3 {
+    margin: 0 0 14px;
+
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.08;
+
+    letter-spacing: -0.045em;
+}
+
+.colourful-home .moment-content p {
+    max-width: 460px;
+
+    margin: 0 0 22px;
+
+    color: rgba(255, 255, 255, 0.86);
+
+    font-size: clamp(0.92rem, 1.5vw, 1.08rem);
+    line-height: 1.7;
+}
+
+.colourful-home .moment-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: white;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: gap 0.25s ease;
+}
+
+.colourful-home .moment-link:hover {
+    gap: 16px;
+}
+
+
+/* =========================================
+   CAROUSEL INDICATORS
+========================================= */
+
+.colourful-home .moments-indicators {
+    position: absolute;
+
+    right: 28px;
+    bottom: 28px;
+
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.colourful-home .moments-indicators span {
+    display: block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    animation: soulNoteIndicator 12s infinite;
+}
+
+.colourful-home .moments-indicators span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.colourful-home .moments-indicators span:nth-child(2) {
+    animation-delay: -4s;
+}
+
+.colourful-home .moments-indicators span:nth-child(3) {
+    animation-delay: -8s;
+}
+
+
+/* Small caption below the carousel */
+
+.colourful-home .moments-caption {
+    margin: 14px 4px 0;
+
+    color: var(--colourful-muted);
+
+    font-size: 0.78rem;
+}
+
+
+/* =========================================
+   CAROUSEL ANIMATIONS
+========================================= */
+
+/*
+   Each slide:
+   - fades in
+   - remains visible
+   - fades out
+   - stays hidden until its next turn
+
+   Total cycle: 12 seconds
+   Each slide: approximately 4 seconds
+*/
+
+
+/* =========================================
+   SOULNOTE MOMENTS — CSS SLIDER
+========================================= */
+
+.colourful-home .moments-carousel {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #1d2635;
+}
+
+/* Each slide occupies the same space */
+
+.colourful-home .moment-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    opacity: 0;
+    visibility: hidden;
+
+    animation: soulNoteSlide 15s infinite;
+}
+
+/* Images */
+
+.colourful-home .moment-slide img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* Slide timing */
+
+.colourful-home .moment-one {
+    animation-delay: 0s;
+}
+
+.colourful-home .moment-two {
+    animation-delay: 5s;
+}
+
+.colourful-home .moment-three {
+    animation-delay: 10s;
+}
+
+/* Dark overlay */
+
+.colourful-home .moment-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(10, 15, 25, 0.82),
+        rgba(10, 15, 25, 0.25)
+    );
+
+    z-index: 1;
+}
+
+/* Text content */
+
+.colourful-home .moment-content {
+    position: absolute;
+    z-index: 2;
+
+    left: 7%;
+    bottom: 15%;
+
+    max-width: 520px;
+    padding: 20px;
+
+    color: #ffffff;
+}
+
+.colourful-home .moment-label {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+
+    color: #f4d8b7;
+}
+
+.colourful-home .moment-content h3 {
+    margin: 0 0 12px;
+
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.colourful-home .moment-content p {
+    margin: 0 0 20px;
+
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.colourful-home .moment-link {
+    display: inline-block;
+
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.colourful-home .moment-link:hover {
+    color: #f4d8b7;
+}
+
+/* Indicators */
+
+.colourful-home .moments-indicators {
+    position: absolute;
+    z-index: 5;
+
+    left: 50%;
+    bottom: 18px;
+
+    display: flex;
+    gap: 8px;
+
+    transform: translateX(-50%);
+}
+
+.colourful-home .moments-indicators span {
+    width: 24px;
+    height: 5px;
+
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+/* Slide animation */
+
+@keyframes soulNoteSlide {
+    0% {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    4% {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    30% {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    34% {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+    .colourful-home .moments-carousel {
+        height: 320px;
+    }
+
+    .colourful-home .moment-content {
+        left: 4%;
+        right: 4%;
+        bottom: 12%;
+        padding: 12px;
+    }
+
+    .colourful-home .moment-content h3 {
+        font-size: 25px;
+    }
+
+    .colourful-home .moment-content p {
+        font-size: 14px;
+    }
+}
+
+/* Respect reduced-motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+    .colourful-home .moment-slide {
+        animation: none;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .colourful-home .moment-slide:not(.moment-one) {
+        display: none;
+    }
+}
+
+
+@keyframes soulNoteMomentFade {
+    0% {
+        opacity: 0;
+    }
+
+    3% {
+        opacity: 1;
+    }
+
+    27% {
+        opacity: 1;
+    }
+
+    33.333% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* Gentle cinematic zoom */
+
+@keyframes soulNoteMomentZoom {
+    0% {
+        transform: scale(1.04);
+    }
+
+    33.333% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1.12);
+    }
+}
+
+
+/* Active indicator */
+
+@keyframes soulNoteIndicator {
+    0%,
+    27% {
+        width: 24px;
+
+        background: white;
+    }
+
+    33.333%,
+    100% {
+        width: 8px;
+
+        background: rgba(255, 255, 255, 0.45);
+    }
+}
+
+
+/* Pause when the user interacts with the carousel */
+
+.colourful-home .moments-carousel:hover .moment-slide,
+.colourful-home .moments-carousel:hover .moment-slide img,
+.colourful-home .moments-carousel:hover .moments-indicators span {
+    animation-play-state: paused;
+}
+
+
+/* =========================================
+   VISUAL SANCTUARY GALLERY
+========================================= */
+
+.colourful-home .sanctuary-gallery {
+    display: grid;
+
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: repeat(2, minmax(180px, 240px));
+
+    gap: 18px;
+}
+
+.colourful-home .sanctuary-card {
+    position: relative;
+
+    min-height: 180px;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+
+    background: #352b46;
+}
+
+.colourful-home .sanctuary-card-large {
+    grid-row: span 2;
+}
+
+.colourful-home .sanctuary-card img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.7s ease;
+}
+
+.colourful-home .sanctuary-card:hover img {
+    transform: scale(1.06);
+}
+
+.colourful-home .sanctuary-card-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(30, 23, 43, 0.78),
+            rgba(30, 23, 43, 0.02) 75%
+        );
+}
+
+.colourful-home .sanctuary-card-content {
+    position: absolute;
+
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+
+    color: white;
+}
+
+.colourful-home .sanctuary-card-content span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #f0c8dc;
+
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.colourful-home .sanctuary-card-content h3 {
+    margin: 0;
+
+    font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+    line-height: 1.25;
+}
+
+
+/* =========================================
+   SANCTUARY VIDEO
+========================================= */
+
+.colourful-home .sanctuary-video {
+    position: relative;
+
+    min-height: 320px;
+    height: clamp(320px, 42vw, 500px);
+
+    margin-top: 20px;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    background: #352b46;
+}
+
+.colourful-home .sanctuary-video video {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.colourful-home .sanctuary-video-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(28, 22, 42, 0.72),
+            rgba(28, 22, 42, 0.12)
+        );
+}
+
+.colourful-home .sanctuary-video-content {
+    position: absolute;
+
+    left: clamp(24px, 6%, 72px);
+    bottom: clamp(30px, 8%, 64px);
+
+    z-index: 2;
+
+    max-width: 540px;
+
+    color: white;
+}
+
+.colourful-home .sanctuary-video-content h3 {
+    margin: 0 0 12px;
+
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    line-height: 1.12;
+
+    letter-spacing: -0.04em;
+}
+
+.colourful-home .sanctuary-video-content p {
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.86);
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   COLOURFUL OVERVIEW
+========================================= */
+
+.colourful-home .colourful-overview {
+    margin-top: 28px;
+}
+
+.colourful-home .overview-card {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.colourful-home .overview-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 14px 35px rgba(65, 45, 95, 0.08);
+}
+
+
+/* =========================================
+   COLOURFUL FOOTER
+========================================= */
+
+.colourful-home .colourful-footer {
+    padding: 44px 20px 28px;
+
+    text-align: center;
+}
+
+.colourful-home .footer-symbol {
+    margin-bottom: 12px;
+
+    color: var(--colourful-purple);
+
+    font-size: 1.6rem;
+}
+
+.colourful-home .colourful-footer p {
+    margin: 0 0 8px;
+
+    color: var(--colourful-ink);
+
+    font-weight: 600;
+}
+
+.colourful-home .colourful-footer span {
+    color: var(--colourful-muted);
+
+    font-size: 0.82rem;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .colourful-home .moments-carousel {
+        aspect-ratio: 1.7 / 1;
+    }
+
+    .colourful-home .sanctuary-gallery {
+        grid-template-rows: repeat(2, minmax(160px, 210px));
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .colourful-home .moments-section,
+    .colourful-home .sanctuary-section {
+        margin-top: 34px;
+    }
+
+    .colourful-home .moments-carousel {
+        aspect-ratio: 1 / 1.15;
+
+        min-height: 390px;
+        max-height: 520px;
+
+        border-radius: 22px;
+    }
+
+    .colourful-home .moment-overlay {
+        background:
+            linear-gradient(
+                0deg,
+                rgba(28, 22, 42, 0.88),
+                rgba(28, 22, 42, 0.10) 100%
+            );
+    }
+
+    .colourful-home .moment-content {
+        left: 24px;
+        right: 24px;
+        bottom: 64px;
+
+        width: auto;
+    }
+
+    .colourful-home .moment-content h3 {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    .colourful-home .moment-content p {
+        font-size: 0.92rem;
+    }
+
+    .colourful-home .moments-indicators {
+        right: 24px;
+        bottom: 24px;
+    }
+
+    .colourful-home .sanctuary-gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: 280px 220px 220px;
+    }
+
+    .colourful-home .sanctuary-card-large {
+        grid-row: auto;
+    }
+
+    .colourful-home .sanctuary-video {
+        min-height: 340px;
+        height: 420px;
+
+        border-radius: 22px;
+    }
+
+    .colourful-home .sanctuary-video-content {
+        left: 24px;
+        right: 24px;
+        bottom: 32px;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .colourful-home .moments-carousel {
+        min-height: 360px;
+    }
+
+    .colourful-home .moment-content {
+        left: 20px;
+        right: 20px;
+        bottom: 58px;
+    }
+
+    .colourful-home .moment-content h3 {
+        font-size: 1.9rem;
+    }
+
+    .colourful-home .sanctuary-gallery {
+        grid-template-rows: 250px 200px 200px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .colourful-home .moment-slide,
+    .colourful-home .moment-slide img,
+    .colourful-home .moments-indicators span {
+        animation: none !important;
+    }
+
+    .colourful-home .moment-slide {
+        display: none;
+    }
+
+    .colourful-home .moment-one {
+        display: block;
+        opacity: 1;
+    }
+
+    .colourful-home .moment-one img {
+        transform: none;
+    }
+
+    .colourful-home .moments-indicators span {
+        width: 8px;
+    }
+
+    .colourful-home .moments-indicators span:first-child {
+        width: 24px;
+        background: white;
+    }
+
+}
+
+
 /* Responsive */
 
 @media (max-width: 600px) {

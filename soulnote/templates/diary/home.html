@@ -47,6 +47,21 @@
 				</button>
 			</form>
 		</div>
+		<div class="home-mode-switch">
+			<a
+				href="{% url 'set-home-mode' 'simple' %}"
+				class="{% if request.session.home_mode != 'colourful' %}active{% endif %}"
+			>
+				Simple
+			</a>
+
+			<a
+				href="{% url 'set-home-mode' 'colourful' %}"
+				class="{% if request.session.home_mode == 'colourful' %}active{% endif %}"
+			>
+				Colourful
+			</a>
+		</div>
     </nav>
 
 
