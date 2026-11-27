@@ -4,3 +4,4 @@ __pycache__/
 *.geany
 __pycache__ 
 .env
+to-do.txt

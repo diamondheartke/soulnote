@@ -5,7 +5,7 @@ I've always found it interesting how much goes on inside our minds that we never
 
 That's partly where **SoulNote** comes from.
 
-SoulNote is a personal project I'm building with Python and Django. At its core, it's an emotional diary, but I don't necessarily want it to remain just another journaling application.
+SoulNote is a personal project I'm building with Python and Django. At its core, it's an emotional diary, but I don't necessarily want it to remain just another journaling application - I'm visioning it to be a whole new dimension that actually echoes back, not letting your emotions and thoughts collect dust instead from the abys something reflects and listens - now that's **SoulNote**.
 
 I'm exploring the possibility of bringing Large Language Models (LLMs) into the experience, allowing the application to do more than store entries. Ideally, it could understand some of the context behind what someone writes, connect thoughts across different days and offer reflections that might help them see things from another perspective.
 
@@ -23,7 +23,7 @@ Some things I'm exploring include:
 
 - **Personal Journaling:** A private space where I can write freely, preserve experiences and revisit thoughts whenever I want.
 - **Emotional Understanding:** Exploring how NLP and LLMs can identify emotions, intentions and themes within written entries.
-- **AI Reflections:** I'd like the AI to respond thoughtfully to entries, not just classify them as happy, sad, or angry.
+- **AI Reflections:** I'd like the AI to respond thoughtfully to entries, not just classify them as happy, sad or angry.
 - **Contextual Memory:** What if the AI could remember relevant things from previous entries and use them to understand something I'm writing today?
 - **Personal Insights:** Perhaps, over time, it could help reveal recurring thoughts, emotional patterns and changes in perspective.
 - **A Personal History:** A way to look back at who I was, what I was thinking and how some of those thoughts have changed.
@@ -42,14 +42,16 @@ I'm building the foundation with technologies I'm comfortable working with and o
 | Frontend | HTML, Tailwind CSS |
 | Templating | Django Template Language |
 | Authentication | Django Authentication System |
-| AI Integration | Large Language Models (planned) |
-| Contextual Memory | RAG (planned) |
+| AI Integration | Large Language Models (Builiding on it) |
+| Contextual Memory | RAG |
 
 ### Why Django?
 
 I chose Django because I wanted a structured backend with authentication, database management, session handling and security mechanisms already available.
 
 I could probably build the application with Flask, but Django gives me a more integrated foundation, especially as I start thinking about user accounts, private entries and eventually AI-related services.
+
+Being someone who's migrating from Flask to Django, I have to admit the entire architecture behind the working mechanisms in Django is a whole new eco-system, unlike Flask - one project was enough for me to start from. With django, I see an entire journey!
 
 ---
 
@@ -64,16 +66,16 @@ For now, I'm relying on Django's built-in security mechanisms and gradually impr
 Some of the things I've implemented or am working with include:
 
 - **Authentication:** User registration, login and logout.
-- **Password Security:** Django's password hashing mechanisms.
+- **Password Security:** Argon industry gold standard.
 - **Session Management:** Session-based authentication.
 - **CSRF Protection:** Protection against Cross-Site Request Forgery.
 - **User Isolation:** Ensuring users can only access their own diary entries.
 - **Form Validation:** Django ModelForms for validating submitted information.
-- **Audit Metadata:** Recording client IP metadata during entry submissions.
+- **Audit Metadata:** Recording client IP metadata during entry submissions - to monitor entry normalities.
 
 I also want to be particularly careful about how diary content is eventually passed to external AI services. Just because an AI model can process personal information doesn't necessarily mean it should receive everything.
 
-There's still more to think through here.
+There's still more to think through here. Eventually I'll figure a way out!
 
 ---
 
@@ -82,6 +84,8 @@ There's still more to think through here.
 This is probably the part of SoulNote that interests me the most.
 
 I've been exploring LLMs, NLP and Retrieval-Augmented Generation (RAG) and I'm curious about how these technologies could work together in a personal journaling application.
+
+Just think about it, there's so much behind this idea.
 
 Consider this:
 
@@ -108,14 +112,14 @@ I'd like SoulNote to eventually recognise connections like these, rather than tr
 The architecture I'm currently considering looks something like this:
 
 1. **Entry Processing:** A user writes and saves a diary entry.
-2. **Emotional Analysis:** An LLM examines the text for possible emotions, intentions and themes.
+2. **Emotional Analysis:** An LLM (or a different AI model) examines the text for possible emotions, intentions and themes.
 3. **Context Retrieval:** A retrieval system searches relevant previous entries, potentially using embeddings and vector similarity.
 4. **Reflection Generation:** The LLM receives the current entry alongside relevant historical context and generates a response.
 5. **Long-Term Insights:** Over time, the application could identify recurring themes and possible changes in emotional patterns.
 
 I'm considering RAG for the memory component because I don't think simply sending an entire diary history to an LLM would be practical or particularly efficient.
 
-I'm also aware that emotional interpretation isn't an exact science. An AI might misunderstand someone's words, miss sarcasm, or make assumptions that aren't necessarily true.
+I'm also aware that emotional interpretation isn't an exact science. An AI might misunderstand someone's words, miss sarcasm or make assumptions that aren't necessarily true.
 
 I'd rather have a system that acknowledges uncertainty than one that confidently tells someone how they feel.
 
@@ -136,7 +140,7 @@ If you'd like to explore the project locally, here's how to get started.
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone <my-repository-url>
 cd soulnote
 ```
 
@@ -200,6 +204,7 @@ SoulNote is still evolving. I have a few things in mind, although some architect
 | User data isolation | In progress |
 | AI emotion analysis | Planned |
 | LLM-powered reflections | Planned |
+| LLM-powered conversations | Implemented |
 | RAG-based contextual memory | Planned |
 | Long-term emotional insights | Planned |
 
@@ -215,11 +220,11 @@ I'm building SoulNote partly because I'm interested in AI and the possibilities 
 
 I'm particularly interested in the intersection of human language, emotional expression, memory and machine learning.
 
-There are plenty of technical challenges here, from retrieval accuracy to hallucinations, privacy and the limitations of emotion recognition. I don't expect to solve all of them immediately.
+There are plenty of technical challenges here, from retrieval accuracy to hallucinations, privacy and the limitations of emotion recognition. I don't expect to solve all of them immediately. Just one step after the other - Kaizen ;)
 
 For now, I'm more interested in experimenting, learning and seeing how far I can take the idea.
 
-If you're interested in Django, Python, NLP, LLMs, or AI-powered applications, feel free to explore the project or share your thoughts.
+If you're interested in Django, Python, NLP, LLMs or AI-powered applications, feel free to explore the project or share your thoughts.
 
 ---
 

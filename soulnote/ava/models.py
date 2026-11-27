@@ -5,6 +5,35 @@ import uuid
 from django.db import models
 from django.contrib.auth.models import User
 
+
+class UserAIProfile(models.Model):
+    class Theme(models.TextChoices):
+        TWILIGHT = "twilight", "Twilight"
+        DAYLIGHT = "daylight", "Daylight"
+        CYBER = "cyber", "Cyber"
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="ai_profile",
+    )
+
+    ava_personality = models.TextField(blank=True,)
+
+    memories = models.TextField(blank=True,)
+
+    preferred_theme = models.CharField(
+        max_length=20,
+        choices=Theme.choices,
+        default=Theme.TWILIGHT,
+    )
+
+    updated_at = models.DateTimeField(auto_now=True,)
+
+    def __str__(self):
+        return f"{self.user.username}'s Ava profile"
+
+
 class ConversationHistory(models.Model):
 	conversation_uuid = models.UUIDField(
 		default=uuid.uuid4,

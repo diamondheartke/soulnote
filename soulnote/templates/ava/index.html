@@ -24,15 +24,9 @@
     <aside class="sidebar" id="sidebar">
 
         <div class="sidebar-top">
-
             <a href="{% url 'home' %}" class="brand">
 				<span class="brand-symbol">✦</span>
 				<span>SoulNote</span>
-			</a>
-
-			<a href="{% url 'home' %}" class="sidebar-link back-home-button">
-				<span>←</span>
-				<span>Back to SoulNote</span>
 			</a>
 
             <button class="icon-button mobile-close"
@@ -95,46 +89,6 @@
 
         </div>
 
-        <!-- APPEARANCE CONTROL -->
-        <div class="appearance-panel">
-
-            <div class="appearance-heading">
-                <span class="appearance-icon">◐</span>
-                <span>Appearance</span>
-            </div>
-
-            <div class="theme-control">
-
-                <div class="theme-labels">
-                    <span>Twilight</span>
-                    <span>Daylight</span>
-                    <span>Cyber</span>
-                </div>
-
-                <input
-                    type="range"
-                    id="themeSlider"
-                    min="0"
-                    max="2"
-                    step="1"
-                    value="0"
-                    aria-label="Choose Ava's appearance"
-                >
-
-                <div class="theme-dots">
-                    <span class="theme-dot active"></span>
-                    <span class="theme-dot"></span>
-                    <span class="theme-dot"></span>
-                </div>
-
-            </div>
-
-            <p class="appearance-description" id="themeDescription">
-                Quiet, atmospheric and reflective.
-            </p>
-
-        </div>
-
         <div class="sidebar-footer">
             <div class="footer-avatar">
 			{{ user.username|first|upper }}
@@ -145,9 +99,14 @@
 			<span>Your personal space</span>
 		</div>
 
-            <button class="icon-button" title="Settings">
-                ⚙
-            </button>
+            <a
+				href="{% url 'ava:settings' %}"
+				class="icon-button"
+				title="Settings"
+				aria-label="Open Ava settings"
+			>
+				⚙
+			</a>
         </div>
 
     </aside>
@@ -192,6 +151,30 @@
 				</button>
 
             </div>
+            
+            <!-- APPEARANCE CONTROL -->
+			<div class="quick-appearance">
+
+				<span class="appearance-icon">◐</span>
+
+				<label
+					class="appearance-switch"
+					for="quickAppearanceToggle"
+					title="Toggle light appearance"
+				>
+					<input
+						type="checkbox"
+						id="quickAppearanceToggle"
+						aria-label="Toggle light appearance"
+					>
+
+					<span class="switch-track">
+						<span class="switch-thumb"></span>
+					</span>
+				</label>
+
+			</div>
+
 
         </header>
 

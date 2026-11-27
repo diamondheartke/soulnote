@@ -76,6 +76,10 @@ def ava_chat_view(request, conversation_uuid=None):
 
 
 @login_required
+def settings_view(request):
+	return render(request, "ava/settings.html")
+
+@login_required
 @require_POST
 def submit_message(request):
 

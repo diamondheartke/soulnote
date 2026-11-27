@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="settings-page">
+
+    <header class="settings-header">
+        <h1>Settings</h1>
+        <p>Make Ava feel more like your space.</p>
+    </header>
+
+    <div class="settings-layout">
+
+        <nav class="settings-navigation">
+            <a href="#appearance">Appearance</a>
+            <a href="#companion">Ava</a>
+            <a href="#memory">Memory</a>
+            <a href="#privacy">Privacy</a>
+        </nav>
+
+        <div class="settings-content">
+
+            <section class="settings-card" id="appearance">
+                <h2>Appearance</h2>
+                <p>Choose the atmosphere of your conversations.</p>
+
+                <!-- Move your existing theme slider here -->
+            </section>
+
+            <section class="settings-card" id="companion">
+                <h2>Ava's personality</h2>
+                <p>Customize how Ava communicates with you.</p>
+            </section>
+
+            <section class="settings-card" id="memory">
+                <h2>Memory</h2>
+                <p>Control what Ava remembers about you.</p>
+            </section>
+
+            <section class="settings-card" id="privacy">
+                <h2>Privacy</h2>
+                <p>Manage your personal data.</p>
+            </section>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
