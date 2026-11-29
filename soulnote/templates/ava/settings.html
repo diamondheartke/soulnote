@@ -1,48 +1,264 @@
 
-{% extends "base.html" %}
 {% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="twilight">
 
-{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | Ava - SoulNote</title>
+
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="{% static 'images/icons/soulnote-icon.svg' %}"
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'styles/ava/ava.css' %}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'styles/ava/settings.css' %}"
+    >
+</head>
+
+<body>
 
 <section class="settings-page">
 
     <header class="settings-header">
-        <h1>Settings</h1>
-        <p>Make Ava feel more like your space.</p>
+
+        <div>
+            <p class="settings-eyebrow">AVA PERSONAL SPACE</p>
+
+            <h1>Settings</h1>
+
+            <p>Make Ava feel more like your space.</p>
+        </div>
+
+        <a href="{% url 'ava:chat' %}" class="settings-back">
+            ← Back to Ava
+        </a>
+
     </header>
+
 
     <div class="settings-layout">
 
+        <!-- SETTINGS NAVIGATION -->
         <nav class="settings-navigation">
-            <a href="#appearance">Appearance</a>
-            <a href="#companion">Ava</a>
-            <a href="#memory">Memory</a>
-            <a href="#privacy">Privacy</a>
+
+            <a href="#appearance" class="settings-nav-link active">
+                <span>◐</span>
+                Appearance
+            </a>
+
+            <a href="#companion" class="settings-nav-link">
+                <span>✧</span>
+                Ava
+            </a>
+
+            <a href="#memory" class="settings-nav-link">
+                <span>♡</span>
+                Memory
+            </a>
+
+            <a href="#privacy" class="settings-nav-link">
+                <span>⌑</span>
+                Privacy
+            </a>
+
         </nav>
 
+
+        <!-- SETTINGS CONTENT -->
         <div class="settings-content">
 
+
+            <!-- APPEARANCE -->
             <section class="settings-card" id="appearance">
+
                 <h2>Appearance</h2>
-                <p>Choose the atmosphere of your conversations.</p>
 
-                <!-- Move your existing theme slider here -->
+                <p>
+                    Choose the atmosphere of your conversations.
+                </p>
+
+                <!-- APPEARANCE CONTROL -->
+                <div class="appearance-panel">
+
+                    <div class="appearance-heading">
+                        <span class="appearance-icon">◐</span>
+                        <span>Appearance</span>
+                    </div>
+
+                    <div class="theme-control">
+
+                        <div class="theme-labels">
+                            <span>Twilight</span>
+                            <span>Daylight</span>
+                            <span>Cyber</span>
+                        </div>
+
+                        <input
+                            type="range"
+                            id="themeSlider"
+                            min="0"
+                            max="2"
+                            step="1"
+                            value="{{ profile_theme|default:0 }}"
+                            aria-label="Choose Ava's appearance"
+                        >
+
+                        <div class="theme-dots">
+                            <span class="theme-dot active"></span>
+                            <span class="theme-dot"></span>
+                            <span class="theme-dot"></span>
+                        </div>
+
+                    </div>
+
+                    <p
+                        class="appearance-description"
+                        id="themeDescription"
+                    >
+                        Quiet, atmospheric and reflective.
+                    </p>
+
+                </div>
+
             </section>
 
+
+            <!-- AVA PERSONALITY -->
             <section class="settings-card" id="companion">
+
                 <h2>Ava's personality</h2>
-                <p>Customize how Ava communicates with you.</p>
+
+                <p>
+                    Customize how Ava communicates with you.
+                </p>
+
+                <form
+                    method="POST"
+                    action="{% url 'ava:settings' %}"
+                    class="personality-form"
+                >
+
+                    {% csrf_token %}
+
+                    <label for="avaPersonality">
+                        Personality instructions
+                    </label>
+
+                    <textarea
+                        id="avaPersonality"
+                        name="ava_personality"
+                        rows="10"
+                        maxlength="12000"
+                        placeholder="Describe Ava's personality, communication style, values and how she should respond..."
+                    >{{ profile.ava_personality }}</textarea>
+
+                    <div class="personality-hint">
+
+                        <span>
+                            These instructions help shape Ava's behavior.
+                        </span>
+
+                        <span id="personalityCharCount">
+                            0 / 12000
+                        </span>
+
+                    </div>
+
+                    <div class="personality-actions">
+
+                        <button
+                            type="reset"
+                            class="settings-button secondary"
+                        >
+                            Reset
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="settings-button primary"
+                        >
+                            Save personality
+                        </button>
+
+                    </div>
+
+                </form>
+
             </section>
 
+
+            <!-- MEMORY -->
             <section class="settings-card" id="memory">
+
                 <h2>Memory</h2>
-                <p>Control what Ava remembers about you.</p>
+
+                <p>
+                    Control what Ava remembers about you.
+                </p>
+
+                <div class="settings-placeholder">
+
+                    <span class="placeholder-symbol">♡</span>
+
+                    <div>
+                        <strong>Memory management</strong>
+
+                        <p>
+                            Review and manage the information
+                            Ava remembers about you.
+                        </p>
+                    </div>
+
+                </div>
+
             </section>
 
+
+            <!-- PRIVACY -->
             <section class="settings-card" id="privacy">
+
                 <h2>Privacy</h2>
-                <p>Manage your personal data.</p>
+
+                <p>
+                    Manage your personal data.
+                </p>
+
+                <div class="settings-placeholder">
+
+                    <span class="placeholder-symbol">◈</span>
+
+                    <div>
+                        <strong>Privacy controls</strong>
+
+                        <p>
+                            Manage your conversations and
+                            personal data.
+                        </p>
+                    </div>
+
+                </div>
+
             </section>
+
 
         </div>
 
@@ -50,4 +266,11 @@
 
 </section>
 
-{% endblock %}
+
+<script
+    src="{% static 'scripts/ava/settings.js' %}"
+    defer
+></script>
+
+</body>
+</html>

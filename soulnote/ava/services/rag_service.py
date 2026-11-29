@@ -5,13 +5,18 @@ The main purpose of this service is to enable Ava have semantic based retrival i
 relevant information, making her feel even more personal and make a user feel seen.
 """
 
-from sentence_transformers import SentenceTransformer
-from ava.models import ConversationHistory
-from ava.repositories import ConversationRepository
-from django.contrib.auth.models import User
+from pathlib import Path
 
 import faiss # cpu
 import os
+import numpy as np
+
+from sentence_transformers import SentenceTransformer
+
+from ava.models import ConversationHistory, Messages
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
 
 convrp = ConversationRepository(User)
 

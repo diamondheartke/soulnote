@@ -74,10 +74,48 @@ def ava_chat_view(request, conversation_uuid=None):
 
     return render(request, "ava/index.html", context)
 
+from .models import UserAIProfile
+
 
 @login_required
 def settings_view(request):
-	return render(request, "ava/settings.html")
+
+    profile, created = UserAIProfile.objects.get_or_create(
+        user=request.user
+    )
+
+    if request.method == "POST":
+
+        personality = request.POST.get(
+            "ava_personality",
+            ""
+        ).strip()
+
+        profile.ava_personality = personality
+        profile.save(update_fields=["ava_personality"])
+
+        return redirect("ava:settings")
+
+    theme_map = {
+        "twilight": 0,
+        "daylight": 1,
+        "cyber": 2,
+    }
+
+    profile_theme = theme_map.get(
+        getattr(profile, "preferred_theme", "twilight"),
+        0
+    )
+
+    return render(
+        request,
+        "ava/settings.html",
+        {
+            "profile": profile,
+            "profile_theme": profile_theme,
+        }
+    )
+
 
 @login_required
 @require_POST
