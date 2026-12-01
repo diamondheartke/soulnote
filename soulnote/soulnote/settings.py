@@ -59,7 +59,76 @@ SECRET_KEY = 'django-insecure-%b1=(hfx@bc0flr!793&y17(b$91j8y2(x(v2-1h9nbbm$9#nl
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+
+# Dynamic Allowed Hosts
+import socket
+import ipaddress
+
+
+def get_local_ipv4_addresses():
+    """Collect private IPv4 addresses assigned to this machine."""
+    addresses = set()
+
+    # Resolve the computer's hostname
+    try:
+        hostname = socket.gethostname()
+        _, _, hostname_addresses = socket.gethostbyname_ex(hostname)
+        addresses.update(hostname_addresses)
+    except socket.error:
+        pass
+
+    # Detect the IPv4 address used by the default network route.
+    # UDP connect does not send application data.
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.connect(("8.8.8.8", 80))
+            addresses.add(sock.getsockname()[0])
+    except socket.error:
+        pass
+
+    # Keep only valid private IPv4 addresses.
+    private_addresses = set()
+
+    for address in addresses:
+        try:
+            ip = ipaddress.ip_address(address)
+
+            if (
+                isinstance(ip, ipaddress.IPv4Address)
+                and ip.is_private
+                and not ip.is_loopback
+                and not ip.is_link_local
+            ):
+                private_addresses.add(str(ip))
+
+        except ValueError:
+            continue
+
+    return private_addresses
+    
+# Hosts that are always allowed
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    socket.gethostname(),
+]
+
+# Add detected private network addresses
+ALLOWED_HOSTS.extend(get_local_ipv4_addresses())
+
+# Optional: add manually specified hosts through .env
+# Example: ALLOWED_HOSTS=192.168.1.105,192.168.1.110
+env_hosts = os.getenv("ALLOWED_HOSTS", "")
+
+if env_hosts:
+    ALLOWED_HOSTS.extend(
+        host.strip()
+        for host in env_hosts.split(",")
+        if host.strip()
+    )
+
+# Remove duplicates
+ALLOWED_HOSTS = list(set(ALLOWED_HOSTS))
 
 
 # Application definition
