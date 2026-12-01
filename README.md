@@ -273,9 +273,7 @@ SoulNote is being developed as a modular Django application. The diary and Ava h
 
 #### Diagram:
 
-```HTML
-<img src="mermaid-diagram.png" alt="Architecture-diagram"></img>
-```
+![channel-regions](mermaid-diagram.png)
 
 ## 🧩 Contextual Memory
 
