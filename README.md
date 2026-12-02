@@ -98,41 +98,65 @@ I could probably build the application with Flask, but Django gives me a more in
 Being someone who's migrating from Flask to Django, I have to admit the entire architecture behind the working mechanisms in Django is a whole new eco-system, unlike Flask - one project was enough for me to start from. With django, I see an entire journey!
 
 
-## 🔐 Privacy Matters
+## 🔐 Security & Privacy
 
-SoulNote is designed around the idea that personal thoughts should remain personal.
+SoulNote deals with something more personal than ordinary application data: people's thoughts, experiences and emotions.
 
-There's something different about storing someone's personal thoughts compared to storing ordinary application data.
+I believe that information deserves careful handling.
 
-Diary entries can contain things people might never be comfortable sharing elsewhere. I don't think privacy should be an afterthought in a project like this.
+Privacy isn't something I want to add at the end of development. It needs to influence how the application stores information, manages user accounts and interacts with external AI services.
 
-The application uses Django's authentication and permission mechanisms to associate diary entries and conversations with individual accounts.
+### Authentication & Password Security
 
-I'm working toward ensuring that:
+SoulNote uses Django's built-in authentication system to manage user accounts and authentication.
 
-- Users can only access their own diary entries and conversations.
-- Database queries are scoped to the authenticated user.
-- AI services retrieve context only from the requesting user's history.
-- Sensitive diary content is not unnecessarily exposed to external model providers.
-- Personal data can be exported and deleted in a controlled manner.
+For password storage, I'm configuring Django's password-hashing framework to use **Argon2** as its preferred password hasher.
 
-Privacy is especially important to Ava's memory system. Contextual retrieval should make the experience more personal without allowing one user's memories to become accessible to another.
+Argon2 is a memory-hard password-hashing algorithm designed to make password cracking more computationally expensive. Unlike encryption, password hashing is intentionally one-way: the original password is not stored and cannot simply be recovered from its hash.
 
-Some of the things I've implemented or am working with include:
+Other security mechanisms I'm working with include:
 
-- **Authentication:** User registration, login and logout.
-- **Password Security:** Argon industry gold standard.
-- **Password Hashing:** Django's password-hashing framework, configured to use Argon2 where supported.
-- **Session Management:** Session-based authentication.
-- **CSRF Protection:** Protection against Cross-Site Request Forgery.
-- **User Isolation:** Ensuring users can only access their own diary entries.
-- **Form Validation:** Django ModelForms for validating submitted information.
-- **Audit Metadata:** Recording client IP metadata during entry submissions, it helps in security auditing, abuse prevention, document retention and access policies.
+- **Authentication:** Django's authentication framework for account registration, login and logout.
+- **Password Hashing:** Argon2 for secure password storage.
+- **Session Management:** Django's session framework for maintaining authenticated sessions.
+- **CSRF Protection:** Django's built-in protection against Cross-Site Request Forgery.
+- **Form Validation:** Django forms and ModelForms for validating submitted information.
+- **User Isolation:** Restricting diary entries and conversations to their respective owners.
 
-I also want to be particularly careful about how diary content is eventually passed to external AI services. Just because an AI model can process personal information doesn't necessarily mean it should receive everything.
+### Data Protection
 
-There's still more to think through here. Eventually I'll figure a way out!
+I'm particularly careful about how personal information is handled.
 
+Some of the principles I'm working toward include:
+
+- Users should only be able to access their own diary entries and conversations.
+- Database queries should be scoped to the authenticated user.
+- AI services should retrieve contextual information only from the requesting user's data.
+- Sensitive information should not be unnecessarily exposed to external model providers.
+- Personal data should be exportable and deletable through controlled processes.
+- API credentials and application secrets should be stored outside source control.
+
+### Ava & Privacy
+
+Ava introduces another layer of responsibility.
+
+Unlike a conventional chatbot, I'm exploring a memory system that could retrieve information from previous diary entries and conversations.
+
+This means the application must carefully control what information is retrieved and passed to the language model.
+
+I want Ava's memory to remain personal to each account. A user's memories should never become accessible through another user's conversations or retrieval results.
+
+I'm also exploring locally hosted inference as a way to reduce dependence on external model providers and have greater control over how personal information is processed.
+
+### Security Is Ongoing
+
+Some security mechanisms are already provided by Django, while others still require implementation, configuration and testing.
+
+I don't consider using a secure framework sufficient on its own. Security also depends on how its features are configured and how the application uses them.
+
+As SoulNote develops, I'll continue reviewing its authentication, permissions, data handling and AI integration.
+
+For a project built around personal thoughts, security and privacy are part of the foundation, not optional features.
 
 ## 🧠 The Part I'm Most Curious About: AI Reflections
 
