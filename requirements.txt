@@ -1,3 +1,6 @@
+# This libraries are python 3.8 compatible
+# Not sure if anything might break with newer versions
+
 argon2-cffi==25.1.0
 argon2-cffi-bindings==21.2.0
 asgiref==3.8.1
