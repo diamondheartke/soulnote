@@ -11,9 +11,11 @@ import faiss # cpu
 import os
 import numpy as np
 
+from threading import Thread
+
 from sentence_transformers import SentenceTransformer
 
-from ava.models import ConversationHistory, Messages
+from ava.models import ConversationHistory, Message
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -21,26 +23,23 @@ from django.contrib.auth import get_user_model
 convrp = ConversationRepository(User)
 
 class RagModel:
-	def __init__(self):
-		conversations = convrp.get_conversations()
-		conversations_uuid = ConversationHistory.object.conversation_uuid
-		messages = {}
-		for conv in self.conversations:
-			pass
-			
-		self.model = SentenceTransformer(r"ava\models\rag\sbert_model")
-		self.message_embeddings = model.encode(messages)
-		self.conversation_embeddings = model.encode(conversations)
-		
-		index_path = r"\ava\models\rag\faiss_index.bin"
-		
-		if not os.path.exists(index_path) and os.path.get_size(index_path):
-			d = self.message_embeddings.shape[1]
-			self.index = faiss.IndexFlatIp(d)
-			self.index.add((self.message_embeddings, self.conversation_embeddings))
-			
-			faiss.write_index(self.index, index_path)
-		
-		self.index = faiss.read_index(index_path)
-		self.index.add((self.message_embeddings, self.conversation_embeddings))
+	MODEL_PATH = (Path(settings.BASE_DIR) / "ava" / "models" / "rag" / "sbert_model")
+	INDEX_DIRECTORY = (Path(settings.BASE_DIR) / "ava" / "models" / "rag" / "indexes")
+	
+	def __init__(self, user_id):
+		self.model = self.load_model()
 
+	def build_index(self):
+		pass
+		
+	def load_model(*arges, **kwargs):
+		def load(*arges, **kwargs):
+			return SentenceTransformer(str(MODEL_PATH))
+			
+		target = Thread(target=load, daemon=True).start()
+		
+		return target
+		
+if __name__ == "__main__":
+	rag = RagModel(1)
+			
