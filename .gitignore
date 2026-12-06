@@ -5,3 +5,5 @@ __pycache__/
 __pycache__ 
 .env
 to-do.txt
+soulnote/Lib/site-packages/torch/lib/torch_cpu.dll
+soulnote/Lib/site-packages/torch/lib/dnnl.lib
