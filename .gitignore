@@ -7,3 +7,8 @@ __pycache__
 to-do.txt
 soulnote/Lib/site-packages/torch/lib/torch_cpu.dll
 soulnote/Lib/site-packages/torch/lib/dnnl.lib
+
+soulnote/Lib/
+soulnote/Include/
+soulnote/Scripts/
+soulnote/pyvenv.cfg
