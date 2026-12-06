@@ -1,9 +1,25 @@
     .gitignore
+    AI_README.md
+    CONTRIBUTE.md
     README.md
+    Thumbs.db
+    ai_requiremnets.txt
+    mermaid-diagram.png
+    offline-apprach-plan.md
     requirements.txt
+    sbert
     soulnote.geany
+    to-do.md
     tree.txt
     tree_gen.py
+screenshots/
+    screenshots\archive_page.png
+    screenshots\ava_page.png
+    screenshots\diary_entries.png
+    screenshots\home_page.png
+    screenshots\landing_page.png
+    screenshots\settings_page.png
+    screenshots\signup_page.png
 soulnote/
     soulnote\db.sqlite3
     soulnote\manage.py
@@ -27,18 +43,53 @@ soulnote\ava\experiments/
     soulnote\ava\experiments\001.txt
 soulnote\ava\migrations/
     soulnote\ava\migrations\0001_initial.py
+    soulnote\ava\migrations\0002_useraiprofile.py
     soulnote\ava\migrations\__init__.py
+soulnote\ava\models/
+soulnote\ava\models\rag/
+soulnote\ava\models\rag\indexes/
+soulnote\ava\models\rag\sbert_model/
+    soulnote\ava\models\rag\sbert_model\README.md
+    soulnote\ava\models\rag\sbert_model\config.json
+    soulnote\ava\models\rag\sbert_model\config_sentence_transformers.json
+    soulnote\ava\models\rag\sbert_model\model.safetensors
+    soulnote\ava\models\rag\sbert_model\modules.json
+    soulnote\ava\models\rag\sbert_model\sentence_bert_config.json
+    soulnote\ava\models\rag\sbert_model\special_tokens_map.json
+    soulnote\ava\models\rag\sbert_model\tokenizer.json
+    soulnote\ava\models\rag\sbert_model\tokenizer_config.json
+    soulnote\ava\models\rag\sbert_model\vocab.txt
+soulnote\ava\models\rag\sbert_model\1_Pooling/
+    soulnote\ava\models\rag\sbert_model\1_Pooling\config.json
+soulnote\ava\models\rag\sbert_model\2_Normalize/
 soulnote\ava\serve/
     soulnote\ava\serve\SoulNote_deploy.ipynb
+    soulnote\ava\serve\kernel-metadata.json
+    soulnote\ava\serve\output.txt
+soulnote\ava\serve\ava-output/
+    soulnote\ava\serve\ava-output\soulnote-deploy.log
+soulnote\ava\serve\nvidia-api/
+    soulnote\ava\serve\nvidia-api\ava-v1.py
 soulnote\ava\services/
     soulnote\ava\services\ai_service.py
     soulnote\ava\services\conversation_service.py
+    soulnote\ava\services\rag_service.py
 soulnote\ava\tests/
     soulnote\ava\tests\__init__.py
-    soulnote\ava\tests\ava_conversation_test.py
-    soulnote\ava\tests\ngrok_test.py
-    soulnote\ava\tests\tunnel_test.py
     soulnote\ava\tests\variables_test.py
+soulnote\ava\tests\api/
+    soulnote\ava\tests\api\ava_conversation_test.py
+    soulnote\ava\tests\api\ngrok_test.py
+    soulnote\ava\tests\api\tunnel_test.py
+soulnote\ava\tests\rag/
+    soulnote\ava\tests\rag\rag_retrival_test.ipynb
+    soulnote\ava\tests\rag\test_ai_dependencies.ipynb
+    soulnote\ava\tests\rag\test_ai_dependencies.py
+soulnote\ava\tests\rag\.ipynb_checkpoints/
+    soulnote\ava\tests\rag\.ipynb_checkpoints\rag_retrival_test-checkpoint.ipynb
+    soulnote\ava\tests\rag\.ipynb_checkpoints\test_ai_dependencies-checkpoint.ipynb
+soulnote\ava\tests\rag\results/
+    soulnote\ava\tests\rag\results\retrival_quality.txt
 soulnote\diary/
     soulnote\diary\__init__.py
     soulnote\diary\admin.py
@@ -57,6 +108,90 @@ soulnote\diary\migrations/
     soulnote\diary\migrations\0006_diaryentryrevision_and_more.py
     soulnote\diary\migrations\__init__.py
 soulnote\Include/
+soulnote\share/
+soulnote\share\doc/
+soulnote\share\doc\networkx-3.1/
+    soulnote\share\doc\networkx-3.1\LICENSE.txt
+soulnote\share\doc\networkx-3.1\examples/
+    soulnote\share\doc\networkx-3.1\examples\README.txt
+soulnote\share\doc\networkx-3.1\examples\3d_drawing/
+    soulnote\share\doc\networkx-3.1\examples\3d_drawing\README.txt
+    soulnote\share\doc\networkx-3.1\examples\3d_drawing\mayavi2_spring.py
+    soulnote\share\doc\networkx-3.1\examples\3d_drawing\plot_basic.py
+soulnote\share\doc\networkx-3.1\examples\algorithms/
+    soulnote\share\doc\networkx-3.1\examples\algorithms\README.txt
+    soulnote\share\doc\networkx-3.1\examples\algorithms\WormNet.v3.benchmark.txt
+    soulnote\share\doc\networkx-3.1\examples\algorithms\hartford_drug.edgelist
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_beam_search.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_betweenness_centrality.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_blockmodel.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_circuits.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_davis_club.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_dedensification.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_girvan_newman.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_iterated_dynamical_systems.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_krackhardt_centrality.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_maximum_independent_set.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_parallel_betweenness.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_rcm.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_snap.py
+    soulnote\share\doc\networkx-3.1\examples\algorithms\plot_subgraphs.py
+soulnote\share\doc\networkx-3.1\examples\basic/
+    soulnote\share\doc\networkx-3.1\examples\basic\README.txt
+    soulnote\share\doc\networkx-3.1\examples\basic\plot_properties.py
+    soulnote\share\doc\networkx-3.1\examples\basic\plot_read_write.py
+    soulnote\share\doc\networkx-3.1\examples\basic\plot_simple_graph.py
+soulnote\share\doc\networkx-3.1\examples\drawing/
+    soulnote\share\doc\networkx-3.1\examples\drawing\README.txt
+    soulnote\share\doc\networkx-3.1\examples\drawing\chess_masters_WCC.pgn.bz2
+    soulnote\share\doc\networkx-3.1\examples\drawing\knuth_miles.txt.gz
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_center_node.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_chess_masters.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_custom_node_icons.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_degree.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_directed.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_edge_colormap.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_ego_graph.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_eigenvalues.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_four_grids.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_house_with_colors.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_knuth_miles.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_labels_and_colors.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_multipartite_graph.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_node_colormap.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_rainbow_coloring.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_random_geometric_graph.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_sampson.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_selfloops.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_simple_path.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_spectral_grid.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_tsp.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_unix_email.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\plot_weighted_graph.py
+    soulnote\share\doc\networkx-3.1\examples\drawing\unix_email.mbox
+soulnote\share\doc\networkx-3.1\examples\graph/
+    soulnote\share\doc\networkx-3.1\examples\graph\README.txt
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_dag_layout.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_degree_sequence.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_erdos_renyi.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_expected_degree_sequence.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_football.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_karate_club.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_morse_trie.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_mst.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_napoleon_russian_campaign.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_roget.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_triad_types.py
+    soulnote\share\doc\networkx-3.1\examples\graph\plot_words.py
+    soulnote\share\doc\networkx-3.1\examples\graph\roget_dat.txt.gz
+    soulnote\share\doc\networkx-3.1\examples\graph\words_dat.txt.gz
+soulnote\share\doc\networkx-3.1\examples\subclass/
+    soulnote\share\doc\networkx-3.1\examples\subclass\README.txt
+    soulnote\share\doc\networkx-3.1\examples\subclass\plot_antigraph.py
+    soulnote\share\doc\networkx-3.1\examples\subclass\plot_printgraph.py
+soulnote\share\man/
+soulnote\share\man\man1/
+    soulnote\share\man\man1\isympy.1
 soulnote\soulnote/
     soulnote\soulnote\__init__.py
     soulnote\soulnote\asgi.py
@@ -75,6 +210,7 @@ soulnote\static\images\home\moments/
     soulnote\static\images\home\moments\letters-to-tomorrow.jpg
     soulnote\static\images\home\moments\quiet-within.jpg
 soulnote\static\images\home\posters/
+    soulnote\static\images\home\posters\Thumbs.db
     soulnote\static\images\home\posters\sanctuary-poster.jpg
 soulnote\static\images\home\sanctuary/
     soulnote\static\images\home\sanctuary\new-beginnings.jpg
@@ -85,6 +221,7 @@ soulnote\static\images\icons/
 soulnote\static\scripts/
 soulnote\static\scripts\ava/
     soulnote\static\scripts\ava\app.js
+    soulnote\static\scripts\ava\settings.js
 soulnote\static\styles/
     soulnote\static\styles\archive.css
     soulnote\static\styles\auth.css
@@ -95,6 +232,7 @@ soulnote\static\styles/
     soulnote\static\styles\settings.css
 soulnote\static\styles\ava/
     soulnote\static\styles\ava\ava.css
+    soulnote\static\styles\ava\settings.css
 soulnote\static\videos/
 soulnote\static\videos\home/
     soulnote\static\videos\home\Thumbs.db
@@ -103,6 +241,7 @@ soulnote\templates/
     soulnote\templates\base.html
 soulnote\templates\ava/
     soulnote\templates\ava\index.html
+    soulnote\templates\ava\settings.html
 soulnote\templates\diary/
     soulnote\templates\diary\archive.html
     soulnote\templates\diary\colourful-home.html

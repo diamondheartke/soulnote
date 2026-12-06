@@ -263,11 +263,29 @@ python manage.py createsuperuser
 ```bash
 python manage.py runserver
 ```
-
 Then visit:
 
 `http://127.0.0.1:8000/`
 
+or:
+
+```bash
+python manage.py runserver 0.0.0.0:8000
+```
+
+for LAN access, then open cmd or any terminal:
+
+```bash
+ipconfig
+```
+
+read your WLAN ipv4 address then visit:
+
+`http://<your ipv4 address>:8000/`
+
+it can be sth like:
+
+`http://192.168.56.1:8000`
 
 ## ⚙️ Configuration
 
