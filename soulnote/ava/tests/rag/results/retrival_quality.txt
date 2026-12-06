@@ -23,3 +23,5 @@ output:
     1. Today I had an idea of a project called SoulNote, what do you think - new project idea
     2. Tonight life dosn't feel the same, I fell all empty - everything lost it's meaning! - sad night
     3. The project is meant to provide someone with a space to express their feelings and have an AI companion by their side to reflect on their emotions. - new project idea
+
+comment: I should figure a way to change the user input to direct speech for better search. i.e - 'what was my name' to 'my name is....'. I beleive this should work!
